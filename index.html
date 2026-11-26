@@ -380,6 +380,15 @@
                                     <span id="violation-total-preview" class="text-4xl font-black text-red-600">-0</span>
                                 </div>
                             </div>
+                            <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200">
+                                <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fas fa-camera text-sky-500 mr-1"></i> Ảnh minh chứng <span class="font-semibold text-gray-500">(không bắt buộc · <span id="violation-photo-count">0/3</span> ảnh)</span></label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-3 rounded-lg font-bold shadow cursor-pointer flex items-center justify-center gap-2 text-sm"><i class="fas fa-camera text-lg"></i> Chụp ảnh<input type="file" accept="image/*" capture="environment" class="hidden" onchange="window.addEvidencePhotos('violation', this)"></label>
+                                    <label class="bg-white hover:bg-sky-50 text-sky-700 border border-sky-300 px-3 py-3 rounded-lg font-bold shadow-sm cursor-pointer flex items-center justify-center gap-2 text-sm"><i class="fas fa-images text-lg"></i> Chọn ảnh có sẵn<input type="file" accept="image/*" multiple class="hidden" onchange="window.addEvidencePhotos('violation', this)"></label>
+                                </div>
+                                <div id="violation-photos" class="flex flex-wrap gap-3 mt-3"></div>
+                                <p class="text-[11px] text-gray-500 mt-2">Ảnh tự thu nhỏ và đóng dấu giờ chụp, người chụp trước khi lưu. Tối đa 3 ảnh.</p>
+                            </div>
                             <div>
                                 <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fas fa-comment-alt text-gray-400 mr-1"></i> Ghi chú (Tên HS, chi tiết cụ thể...)</label>
                                 <input type="text" id="violation-note" class="w-full p-3.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 outline-none shadow-sm transition" placeholder="Ví dụ: Nguyễn Văn A vứt rác ngoài hành lang...">
@@ -428,6 +437,15 @@
                                     <span class="text-xs font-bold text-green-600 uppercase tracking-widest mb-1">Tổng điểm cộng</span>
                                     <span id="bonus-total-preview" class="text-4xl font-black text-green-600">+0</span>
                                 </div>
+                            </div>
+                            <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200">
+                                <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fas fa-camera text-sky-500 mr-1"></i> Ảnh minh chứng <span class="font-semibold text-gray-500">(không bắt buộc · <span id="bonus-photo-count">0/3</span> ảnh)</span></label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-3 rounded-lg font-bold shadow cursor-pointer flex items-center justify-center gap-2 text-sm"><i class="fas fa-camera text-lg"></i> Chụp ảnh<input type="file" accept="image/*" capture="environment" class="hidden" onchange="window.addEvidencePhotos('bonus', this)"></label>
+                                    <label class="bg-white hover:bg-sky-50 text-sky-700 border border-sky-300 px-3 py-3 rounded-lg font-bold shadow-sm cursor-pointer flex items-center justify-center gap-2 text-sm"><i class="fas fa-images text-lg"></i> Chọn ảnh có sẵn<input type="file" accept="image/*" multiple class="hidden" onchange="window.addEvidencePhotos('bonus', this)"></label>
+                                </div>
+                                <div id="bonus-photos" class="flex flex-wrap gap-3 mt-3"></div>
+                                <p class="text-[11px] text-gray-500 mt-2">Ảnh tự thu nhỏ và đóng dấu giờ chụp, người chụp trước khi lưu. Tối đa 3 ảnh.</p>
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-gray-700 mb-2"><i class="fas fa-comment-alt text-gray-400 mr-1"></i> Ghi chú (Tên HS, chi tiết cụ thể...)</label>
@@ -493,11 +511,11 @@
                     <!-- PHÂN CÔNG SINH HOẠT DƯỚI CỜ -->
                     <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-l-red-500" id="shdc-admin-card">
                         <h2 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2"><i class="fas fa-flag text-red-500"></i> PHÂN CÔNG SINH HOẠT DƯỚI CỜ</h2>
-                        <p class="text-sm font-semibold text-gray-500 mb-4">Admin chủ động phân công từng tuần. Nội dung đã lưu sẽ hiển thị lên Bảng xếp hạng ở mục "Lịch sinh hoạt dưới cờ".</p>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">Admin chủ động phân công từng tuần cho một lớp hoặc <b>Đoàn trường</b>. Nội dung đã lưu sẽ hiển thị lên Bảng xếp hạng ở mục "Lịch sinh hoạt dưới cờ".</p>
                         <div class="space-y-4 bg-red-50/40 p-4 rounded-xl border border-red-100">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div><label class="block text-sm font-bold text-gray-700 mb-2">Tuần</label><select id="shdc-week" onchange="window.loadShdcForm()" class="w-full p-3 border border-gray-300 rounded-lg font-bold text-red-800 bg-white outline-none"></select></div>
-                                <div><label class="block text-sm font-bold text-gray-700 mb-2">Lớp phụ trách</label><select id="shdc-class" class="w-full p-3 border border-gray-300 rounded-lg font-black text-gray-800 bg-white outline-none"><option value="">-- Chọn lớp --</option></select></div>
+                                <div><label class="block text-sm font-bold text-gray-700 mb-2">Lớp / Đơn vị phụ trách</label><select id="shdc-class" class="w-full p-3 border border-gray-300 rounded-lg font-black text-gray-800 bg-white outline-none"><option value="">-- Chọn lớp --</option></select></div>
                             </div>
                             <div><label class="block text-sm font-bold text-gray-700 mb-2">Chủ đề sinh hoạt</label><input type="text" id="shdc-theme" class="w-full p-3 border border-gray-300 rounded-lg font-semibold bg-white outline-none" placeholder="VD: Tri ân thầy cô – Ngày Nhà giáo Việt Nam 20/11"></div>
                             <div><label class="block text-sm font-bold text-gray-700 mb-2">Kịch bản MC (không bắt buộc)</label><textarea id="shdc-script" rows="6" class="w-full p-3 border border-gray-300 rounded-lg text-sm bg-white outline-none" placeholder="Dán hoặc soạn kịch bản MC cho tuần này..."></textarea></div>
@@ -508,7 +526,7 @@
                         </div>
                         <div class="overflow-x-auto mt-5 max-h-[420px] border border-gray-200 rounded-xl">
                             <table class="min-w-full divide-y divide-gray-200">
-                                <thead class="bg-gray-50 sticky top-0"><tr><th class="px-4 py-3 text-left text-xs font-black text-gray-500 uppercase">Tuần</th><th class="px-4 py-3 text-left text-xs font-black text-gray-500 uppercase">Chủ đề</th><th class="px-4 py-3 text-center text-xs font-black text-gray-500 uppercase">Lớp</th><th class="px-4 py-3 text-center text-xs font-black text-gray-500 uppercase">Kịch bản</th><th class="px-4 py-3 text-center text-xs font-black text-gray-500 uppercase">Thao tác</th></tr></thead>
+                                <thead class="bg-gray-50 sticky top-0"><tr><th class="px-4 py-3 text-left text-xs font-black text-gray-500 uppercase">Tuần</th><th class="px-4 py-3 text-left text-xs font-black text-gray-500 uppercase">Chủ đề</th><th class="px-4 py-3 text-center text-xs font-black text-gray-500 uppercase">Phụ trách</th><th class="px-4 py-3 text-center text-xs font-black text-gray-500 uppercase">Kịch bản</th><th class="px-4 py-3 text-center text-xs font-black text-gray-500 uppercase">Thao tác</th></tr></thead>
                                 <tbody id="shdc-table-body" class="bg-white divide-y divide-gray-100 text-sm"></tbody>
                             </table>
                         </div>
@@ -520,6 +538,16 @@
                         <div class="flex flex-col sm:flex-row gap-3">
                             <input type="text" id="cfg-classes" class="w-full p-3.5 border border-gray-300 rounded-lg font-black text-gray-800 focus:ring-2 focus:ring-gray-800 bg-gray-50 outline-none shadow-inner" placeholder="VD: 6A, 7A, 8A, 9A, 10A...">
                             <button onclick="window.saveClassList()" class="bg-gray-800 hover:bg-gray-900 text-white px-8 py-3.5 rounded-lg font-bold shadow transition whitespace-nowrap"><i class="fas fa-save mr-2"></i> Cập nhật Lớp</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-l-sky-500">
+                        <h2 class="text-lg font-black text-gray-800 mb-2 flex items-center gap-2"><i class="fas fa-camera text-sky-500"></i> DỌN ẢNH MINH CHỨNG</h2>
+                        <p class="text-sm font-semibold text-gray-500 mb-2">Ảnh lưu trong gói Firebase miễn phí (1 GB). Khi gần đầy, xóa ảnh của các tuần đã chốt; điểm số và báo cáo giữ nguyên.</p>
+                        <p id="evidence-stats" class="text-sm font-bold text-sky-700 mb-4"></p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <select id="evidence-clean-week" class="w-full p-3.5 border border-gray-300 rounded-lg font-bold text-gray-800 bg-gray-50 outline-none"></select>
+                            <button onclick="window.cleanEvidence()" class="bg-sky-600 hover:bg-sky-700 text-white px-8 py-3.5 rounded-lg font-bold shadow transition whitespace-nowrap"><i class="fas fa-broom mr-2"></i> Dọn ảnh</button>
                         </div>
                     </div>
 
@@ -682,6 +710,17 @@
                     <button onclick="window.submitDispute()" class="flex-1 px-5 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition shadow-md">Gửi khiếu nại</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL XEM ẢNH MINH CHỨNG -->
+    <div id="photo-modal" class="fixed inset-0 bg-black/80 z-[175] hidden flex items-center justify-center p-3 backdrop-blur-sm" onclick="if(event.target===this) window.closePhotoModal()">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col modal-enter overflow-hidden">
+            <div class="flex justify-between items-start gap-3 p-4 border-b bg-sky-50">
+                <div><h3 class="font-black text-sky-900" id="photo-modal-title">Ảnh minh chứng</h3><p class="text-xs font-semibold text-sky-700 mt-1" id="photo-modal-sub"></p></div>
+                <button onclick="window.closePhotoModal()" class="text-gray-400 hover:text-red-500 text-3xl transition"><i class="fas fa-times-circle"></i></button>
+            </div>
+            <div id="photo-modal-body" class="p-4 overflow-y-auto"></div>
         </div>
     </div>
 
@@ -958,6 +997,9 @@
         const isViewVisible = (v) => { const el = document.getElementById(`view-${v}`); return el && el.classList.contains('block'); };
         const bannerShown = () => !document.getElementById('welcome-banner').classList.contains('hidden');
         let dashboardWeekPinned = false;
+        // Đơn vị phụ trách Sinh hoạt dưới cờ ngoài các lớp
+        const SHDC_DOAN = 'DOANTRUONG';
+        const shdcUnitLabel = (id) => id === SHDC_DOAN ? 'Đoàn trường' : `Lớp ${id || '--'}`;
         const sanitizeClass = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
         const isFinalized = (w) => DB.history.some(h => Number(h.weekId) === Number(w));
         const statusOf = (it) => it.status || 'pending';
@@ -983,7 +1025,11 @@
             const opts = '<option value="">-- Chọn lớp --</option>' + CLASSES.map(c => `<option value="${c}">Lớp ${c}</option>`).join('');
             ['violation-class', 'bonus-class', 'user-managedclass', 'shdc-class'].forEach(id => {
                 const el = document.getElementById(id); if (!el) return;
-                const keep = el.value; el.innerHTML = opts; if (keep) el.value = keep;
+                const keep = el.value;
+                el.innerHTML = id === 'shdc-class'
+                    ? '<option value="">-- Chọn lớp / đơn vị --</option>' + `<option value="${SHDC_DOAN}">★ Đoàn trường</option>` + CLASSES.map(c => `<option value="${c}">Lớp ${c}</option>`).join('')
+                    : opts;
+                if (keep) el.value = keep;
             });
             const cSel = document.getElementById('confirm-class-select');
             if (cSel) { const keep = cSel.value; cSel.innerHTML = '<option value="">Tất cả các lớp</option>' + CLASSES.map(c => `<option value="${c}">Lớp ${c}</option>`).join(''); cSel.value = keep; }
@@ -1101,7 +1147,9 @@
             document.getElementById('learning-score-grid').innerHTML = '';
             DB = emptyDB(); CLASSES = []; violationDict = []; bonusDict = [];
             if (violationChartObj) { violationChartObj.destroy(); violationChartObj = null; }
-            ['class-modal', 'mc-script-modal', 'dispute-modal', 'custom-dialog', 'pw-modal'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+            pendingPhotos.violation = []; pendingPhotos.bonus = []; evidenceCache.clear();
+            renderPendingPhotos('violation'); renderPendingPhotos('bonus');
+            ['class-modal', 'mc-script-modal', 'dispute-modal', 'custom-dialog', 'pw-modal', 'photo-modal'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
             const appEl = document.getElementById('app-wrapper');
             appEl.classList.add('opacity-0');
             setTimeout(() => {
@@ -1204,6 +1252,7 @@
                 DB.history = snap.docs.map(d => d.data());
                 window.populateAllWeekSelects();
                 window.updateConfirmBadge();
+                window.renderEvidenceAdmin();
                 if (bannerShown()) return;
                 if (isViewVisible('dashboard')) window.renderDashboard();
                 if (isViewVisible('confirm')) window.renderConfirmView();
@@ -1482,9 +1531,11 @@
                 return;
             }
 
+            const isDoan = info.classId === SHDC_DOAN;
             let gvcnName = "Đang cập nhật...";
             const gvcnUser = (DB.users || []).find(u => u.role === 'gvcn' && u.managedClass === info.classId);
             if (gvcnUser) gvcnName = gvcnUser.displayName;
+            const inCharge = isDoan ? 'Ban Chấp hành Đoàn trường' : `GVCN: ${escapeHtml(gvcnName)}`;
 
             container.innerHTML = `
                 <div class="mb-3">
@@ -1493,10 +1544,10 @@
                 </div>
                 <h4 class="text-lg font-black text-gray-800 mb-4 leading-tight">${escapeHtml(info.theme)}</h4>
                 <div class="flex items-center gap-4 bg-blue-50 p-3 rounded-lg border border-blue-100">
-                    <div class="w-12 h-12 bg-white rounded-full border-2 border-blue-400 flex items-center justify-center font-black text-blue-700 shadow-sm flex-shrink-0">${escapeHtml(info.classId || '--')}</div>
+                    <div class="w-12 h-12 bg-white rounded-full border-2 ${isDoan ? 'border-red-400 text-red-600' : 'border-blue-400 text-blue-700'} flex items-center justify-center font-black shadow-sm flex-shrink-0">${isDoan ? '<i class="fas fa-flag"></i>' : escapeHtml(info.classId || '--')}</div>
                     <div>
-                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Lớp phụ trách</p>
-                        <p class="text-sm font-black text-blue-900">Lớp ${escapeHtml(info.classId || '--')} <span class="font-medium text-gray-600">- GVCN: ${escapeHtml(gvcnName)}</span></p>
+                        <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Đơn vị phụ trách</p>
+                        <p class="text-sm font-black text-blue-900">${escapeHtml(shdcUnitLabel(info.classId))} <span class="font-medium text-gray-600">- ${inCharge}</span></p>
                     </div>
                 </div>`;
             if (btnContainer) btnContainer.classList.toggle('hidden', !info.mcScript);
@@ -1505,7 +1556,7 @@
         window.openMCScriptModal = function () {
             const wId = nextWeekId(); const info = DB.shdc[wId];
             if (!info || !info.mcScript) return;
-            document.getElementById('mc-modal-theme').textContent = `Tuần ${wId}: ${info.theme} (Phụ trách: Lớp ${info.classId})`;
+            document.getElementById('mc-modal-theme').textContent = `Tuần ${wId}: ${info.theme} (Phụ trách: ${shdcUnitLabel(info.classId)})`;
             document.getElementById('mc-script-content').textContent = info.mcScript;
             document.getElementById('mc-script-modal').classList.remove('hidden');
         };
@@ -1551,10 +1602,10 @@
             const classId = document.getElementById('shdc-class').value;
             const theme = document.getElementById('shdc-theme').value.trim();
             const mcScript = document.getElementById('shdc-script').value.trim();
-            if (!w || !classId || !theme) return window.showToast("Vui lòng chọn Tuần, Lớp và nhập Chủ đề!", "warning");
+            if (!w || !classId || !theme) return window.showToast("Vui lòng chọn Tuần, Lớp/Đơn vị phụ trách và nhập Chủ đề!", "warning");
             try {
                 await mergeDoc(shdcRef(), { weeks: { [w]: { theme, classId, mcScript, by: currentUserName, updatedAt: nowIso() } } });
-                window.showToast(`Đã phân công Lớp ${classId} sinh hoạt dưới cờ Tuần ${w}!`);
+                window.showToast(`Đã phân công ${shdcUnitLabel(classId)} sinh hoạt dưới cờ Tuần ${w}!`);
             } catch (e) { window.showToast("Lỗi lưu phân công!", "error"); }
         };
 
@@ -1584,7 +1635,7 @@
             const nw = nextWeekId();
             tbody.innerHTML = weeks.map(w => {
                 const i = DB.shdc[w];
-                return `<tr class="${w === nw ? 'bg-blue-50' : ''}"><td class="px-4 py-3 font-black text-gray-800 whitespace-nowrap">Tuần ${w}<span class="block text-[11px] font-semibold text-gray-500">${weekRange(w)}</span></td><td class="px-4 py-3 font-semibold text-gray-700">${escapeHtml(i.theme)}</td><td class="px-4 py-3 text-center font-black text-blue-800">${escapeHtml(i.classId)}</td><td class="px-4 py-3 text-center">${i.mcScript ? '<i class="fas fa-check-circle text-green-500"></i>' : '<span class="text-gray-300">--</span>'}</td><td class="px-4 py-3 text-center whitespace-nowrap"><button onclick="window.editShdc(${w})" class="text-blue-500 hover:text-white hover:bg-blue-500 p-2 rounded-lg transition mr-1"><i class="fas fa-edit"></i></button><button onclick="window.deleteShdc(${w})" class="text-red-500 hover:text-white hover:bg-red-500 p-2 rounded-lg transition"><i class="fas fa-trash"></i></button></td></tr>`;
+                return `<tr class="${w === nw ? 'bg-blue-50' : ''}"><td class="px-4 py-3 font-black text-gray-800 whitespace-nowrap">Tuần ${w}<span class="block text-[11px] font-semibold text-gray-500">${weekRange(w)}</span></td><td class="px-4 py-3 font-semibold text-gray-700">${escapeHtml(i.theme)}</td><td class="px-4 py-3 text-center font-black ${i.classId === SHDC_DOAN ? 'text-red-700' : 'text-blue-800'}">${escapeHtml(i.classId === SHDC_DOAN ? 'Đoàn trường' : i.classId)}</td><td class="px-4 py-3 text-center">${i.mcScript ? '<i class="fas fa-check-circle text-green-500"></i>' : '<span class="text-gray-300">--</span>'}</td><td class="px-4 py-3 text-center whitespace-nowrap"><button onclick="window.editShdc(${w})" class="text-blue-500 hover:text-white hover:bg-blue-500 p-2 rounded-lg transition mr-1"><i class="fas fa-edit"></i></button><button onclick="window.deleteShdc(${w})" class="text-red-500 hover:text-white hover:bg-red-500 p-2 rounded-lg transition"><i class="fas fa-trash"></i></button></td></tr>`;
             }).join('');
         };
 
@@ -1742,6 +1793,146 @@
             document.getElementById('bonus-total-preview').textContent = item ? `+${item.score * qty}` : '+0';
         };
 
+        // ==========================================
+        // ẢNH MINH CHỨNG (chụp trực tiếp / chọn ảnh có sẵn)
+        // Ảnh được thu nhỏ + đóng dấu thời gian ngay trên điện thoại, lưu ở collection riêng "evidence"
+        // (không cần Firebase Storage / gói trả phí; bảng xếp hạng không phải tải ảnh)
+        // ==========================================
+        const MAX_PHOTOS = 3;
+        const PHOTO_MAX_CHARS = 280000;          // ~210 KB / ảnh -> 3 ảnh vẫn dưới giới hạn 1 MB của 1 tài liệu Firestore
+        const pendingPhotos = { violation: [], bonus: [] };
+        const evidenceCache = new Map();
+        const evidenceRef = (id) => doc(db, ...BASE, 'evidence', id);
+
+        function loadImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file); const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+                img.src = url;
+            });
+        }
+
+        async function compressPhoto(file) {
+            const img = await loadImageFile(file);
+            const stamp = `${entryTimeLabel({ createdAt: nowIso() })} · ${currentUserName || ''}`;
+            const render = (maxSide, quality) => {
+                const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+                const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+                const c = document.createElement('canvas'); c.width = w; c.height = h;
+                const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+                // Đóng dấu thời gian + người chụp ở góc dưới ảnh
+                const fs = Math.max(13, Math.round(Math.min(w, h) / 28)); const padPx = Math.round(fs * 0.45);
+                g.font = `bold ${fs}px Arial, sans-serif`; g.textBaseline = 'bottom';
+                const tw = Math.min(w, g.measureText(stamp).width + padPx * 2);
+                g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, h - fs - padPx * 2, tw, fs + padPx * 2);
+                g.fillStyle = '#ffffff'; g.fillText(stamp, padPx, h - padPx, w - padPx * 2);
+                return c.toDataURL('image/jpeg', quality);
+            };
+            for (const side of [1280, 1024, 800, 640]) {
+                for (const q of [0.72, 0.6, 0.5, 0.4]) {
+                    const data = render(side, q);
+                    if (data.length <= PHOTO_MAX_CHARS) return data;
+                }
+            }
+            return render(480, 0.4);
+        }
+
+        function renderPendingPhotos(kind, busyText) {
+            const box = document.getElementById(`${kind}-photos`); if (!box) return;
+            const list = pendingPhotos[kind];
+            box.innerHTML = list.map((d, i) => `<div class="relative"><img src="${d}" alt="Ảnh minh chứng ${i + 1}" class="w-24 h-24 object-cover rounded-lg border-2 border-sky-300 shadow-sm"><button type="button" onclick="window.removeEvidencePhoto('${kind}', ${i})" class="absolute -top-2 -right-2 w-7 h-7 bg-red-600 hover:bg-red-700 text-white rounded-full text-xs shadow flex items-center justify-center"><i class="fas fa-times"></i></button></div>`).join('')
+                + (busyText ? `<div class="w-24 h-24 rounded-lg border-2 border-dashed border-sky-300 flex flex-col items-center justify-center text-[11px] font-bold text-sky-600 text-center p-1"><i class="fas fa-spinner fa-spin text-lg mb-1"></i>${busyText}</div>` : '');
+            const counter = document.getElementById(`${kind}-photo-count`);
+            if (counter) counter.textContent = `${list.length}/${MAX_PHOTOS}`;
+        }
+
+        window.addEvidencePhotos = async function (kind, input) {
+            const files = Array.from(input.files || []); input.value = '';
+            if (!files.length) return;
+            const list = pendingPhotos[kind];
+            const room = MAX_PHOTOS - list.length;
+            if (room <= 0) return window.showToast(`Tối đa ${MAX_PHOTOS} ảnh cho mỗi lần ghi nhận!`, "warning");
+            if (files.length > room) window.showToast(`Chỉ lấy thêm ${room} ảnh (tối đa ${MAX_PHOTOS} ảnh).`, "warning");
+            for (const f of files.slice(0, room)) {
+                renderPendingPhotos(kind, 'Đang xử lý ảnh...');
+                try { list.push(await compressPhoto(f)); }
+                catch (e) { window.showToast(`Không đọc được ảnh "${f.name}". Hãy chụp lại hoặc chọn ảnh JPG/PNG.`, "error"); }
+            }
+            renderPendingPhotos(kind);
+        };
+
+        window.removeEvidencePhoto = function (kind, i) { pendingPhotos[kind].splice(i, 1); renderPendingPhotos(kind); };
+
+        // Lưu bản ghi + ảnh trong cùng một lần (cả hai cùng thành công hoặc cùng thất bại)
+        async function saveRecordWithPhotos(kind, collName, recordType, data) {
+            const photos = pendingPhotos[kind].slice();
+            const ref = collection(db, ...BASE, collName).doc();
+            const batch = db.batch();
+            batch.set(ref, { ...data, photoCount: photos.length });
+            if (photos.length) batch.set(evidenceRef(ref.id), { recordType, classId: data.classId, weekId: data.weekId, images: photos, by: currentUserName, byUid: currentUser.uid, createdAt: nowIso() });
+            await batch.commit();
+            pendingPhotos[kind] = []; renderPendingPhotos(kind);
+            return photos.length;
+        }
+
+        function setSubmitBusy(formId, busy) {
+            const btn = document.querySelector(`#${formId} button[type=submit]`); if (!btn) return;
+            if (busy) { btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin text-2xl"></i> ĐANG LƯU...'; }
+            else { btn.disabled = false; if (btn.dataset.html) btn.innerHTML = btn.dataset.html; }
+        }
+
+        const photoButton = (it) => it.photoCount > 0
+            ? `<button type="button" onclick="event.stopPropagation(); window.viewEvidence('${it.id}')" class="mt-2 inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fas fa-camera"></i> Xem ảnh minh chứng (${it.photoCount})</button>`
+            : '';
+
+        window.viewEvidence = async function (id) {
+            const modal = document.getElementById('photo-modal'); const body = document.getElementById('photo-modal-body');
+            const it = allRecords().find(r => r.id === id);
+            document.getElementById('photo-modal-title').textContent = it ? `Lớp ${it.classId} · ${it.name}` : 'Ảnh minh chứng';
+            document.getElementById('photo-modal-sub').textContent = it ? `${it.date ? fullDayLabel(it.date) : ''} · Người nhập: ${it.by || ''}` : '';
+            body.innerHTML = '<div class="p-10 text-center text-gray-500 font-bold"><i class="fas fa-spinner fa-spin text-3xl block mb-3"></i>Đang tải ảnh...</div>';
+            modal.classList.remove('hidden');
+            try {
+                let data = evidenceCache.get(id);
+                if (!data) { const snap = await evidenceRef(id).get(); data = snap.exists ? snap.data() : null; if (data) evidenceCache.set(id, data); }
+                if (!data || !Array.isArray(data.images) || !data.images.length) { body.innerHTML = '<div class="p-10 text-center text-gray-500 font-bold"><i class="fas fa-image text-4xl block mb-3 text-gray-300"></i>Ảnh minh chứng không còn (đã được dọn để tiết kiệm dung lượng).</div>'; return; }
+                body.innerHTML = data.images.map((src, i) => `<figure class="mb-4"><img src="${src}" alt="Ảnh minh chứng ${i + 1}" class="w-full rounded-xl border border-gray-200 shadow-sm"><figcaption class="text-xs text-gray-500 mt-1 text-center">Ảnh ${i + 1}/${data.images.length}</figcaption></figure>`).join('');
+            } catch (e) {
+                body.innerHTML = `<div class="p-10 text-center text-red-600 font-bold">${e.code === 'permission-denied' ? 'Bạn không có quyền xem ảnh của lớp này.' : 'Không tải được ảnh. Vui lòng kiểm tra mạng.'}</div>`;
+            }
+        };
+
+        window.closePhotoModal = function () { document.getElementById('photo-modal').classList.add('hidden'); document.getElementById('photo-modal-body').innerHTML = ''; };
+
+        // Admin: dọn ảnh của các tuần đã chốt để tiết kiệm dung lượng (dữ liệu điểm giữ nguyên)
+        window.renderEvidenceAdmin = function () {
+            const sel = document.getElementById('evidence-clean-week'); if (!sel) return;
+            const keep = sel.value;
+            const fin = DB.history.map(h => Number(h.weekId)).filter(Boolean).sort((a, b) => a - b);
+            sel.innerHTML = fin.length ? fin.map(w => `<option value="${w}">Đến hết Tuần ${w}${weekRange(w) ? ' (' + weekRange(w) + ')' : ''}</option>`).join('') : '<option value="">Chưa có tuần nào đã chốt</option>';
+            if (keep && fin.includes(Number(keep))) sel.value = keep;
+            const withPhoto = allRecords().filter(r => r.photoCount > 0);
+            const info = document.getElementById('evidence-stats');
+            if (info) info.textContent = `Hiện có ${withPhoto.length} lượt ghi nhận kèm ảnh (${withPhoto.reduce((s, r) => s + r.photoCount, 0)} ảnh, ước tính ~${(withPhoto.reduce((s, r) => s + r.photoCount, 0) * 0.2).toFixed(1)} MB / 1.024 MB miễn phí).`;
+        };
+
+        window.cleanEvidence = function () {
+            const upTo = parseInt(document.getElementById('evidence-clean-week').value);
+            if (!upTo) return window.showToast("Chưa có tuần đã chốt để dọn ảnh.", "warning");
+            const targets = allRecords().filter(r => r.photoCount > 0 && getWId(r) <= upTo && isFinalized(getWId(r)));
+            if (!targets.length) return window.showToast("Không có ảnh nào cần dọn trong khoảng này.", "warning");
+            window.showDialog("Dọn ảnh minh chứng?", `Xóa ảnh của ${targets.length} lượt ghi nhận thuộc các tuần ĐÃ CHỐT đến hết Tuần ${upTo}.\n\nĐiểm số, xếp hạng, báo cáo giữ nguyên. Ảnh đã xóa không khôi phục được.`, "confirm", async function () {
+                let n = 0;
+                for (let i = 0; i < targets.length; i += 400) {
+                    const batch = db.batch();
+                    targets.slice(i, i + 400).forEach(r => { batch.delete(evidenceRef(r.id)); evidenceCache.delete(r.id); n++; });
+                    try { await batch.commit(); } catch (e) { return window.showToast("Lỗi khi dọn ảnh!", "error"); }
+                }
+                window.showToast(`Đã dọn ảnh của ${n} lượt ghi nhận.`);
+            });
+        };
+
         function resolveWeekForSave(dateInput) {
             if (!dateInput.value) return null;
             if (getSchedules().length === 0) return globalActiveWeekId;
@@ -1761,11 +1952,13 @@
             const exempt = isPermittedAbsence(item) && document.getElementById('violation-hospital').checked;
             const totalScore = exempt ? 0 : item.score * qty;
             if (exempt) note = `[Có giấy đi viện - không trừ điểm]${note ? ' ' + note : ''}`;
+            setSubmitBusy('violation-form', true);
             try {
-                await addDoc(collection(db, ...BASE, 'violations'), { weekId: targetWeekId, classId, date, code, name: item.name, group: item.group, qty, score: exempt ? 0 : item.score, total: totalScore, exempt, note, by: currentUserName, byUid: currentUser.uid, status: 'pending', createdAt: nowIso(), createdAtServer: FV().serverTimestamp() });
-                window.showToast(exempt ? `Đã ghi nhận sĩ số (có giấy viện, không trừ điểm) - Tuần ${targetWeekId}` : `Đã ghi nhận trừ ${totalScore}đ vào Tuần ${targetWeekId}`);
+                const nPhotos = await saveRecordWithPhotos('violation', 'violations', 'minus', { weekId: targetWeekId, classId, date, code, name: item.name, group: item.group, qty, score: exempt ? 0 : item.score, total: totalScore, exempt, note, by: currentUserName, byUid: currentUser.uid, status: 'pending', createdAt: nowIso(), createdAtServer: FV().serverTimestamp() });
+                window.showToast((exempt ? `Đã ghi nhận sĩ số (có giấy viện, không trừ điểm) - Tuần ${targetWeekId}` : `Đã ghi nhận trừ ${totalScore}đ vào Tuần ${targetWeekId}`) + (nPhotos ? ` kèm ${nPhotos} ảnh` : ''));
                 document.getElementById('violation-qty').value = 1; document.getElementById('violation-note').value = ""; document.getElementById('violation-hospital').checked = false; window.updateViolationPreview();
-            } catch (err) { console.error(err); window.showToast(err.code === 'permission-denied' ? "Không có quyền ghi (tuần đã chốt hoặc tài khoản không đủ quyền)!" : "Lỗi mạng!", "error"); }
+            } catch (err) { console.error(err); window.showToast(err.code === 'permission-denied' ? "Không có quyền ghi (tuần đã chốt hoặc tài khoản không đủ quyền)!" : "Lỗi mạng! Dữ liệu và ảnh chưa được lưu, vui lòng thử lại.", "error"); }
+            finally { setSubmitBusy('violation-form', false); }
         };
 
         window.saveBonus = async function (e) {
@@ -1777,11 +1970,13 @@
             const classId = document.getElementById('bonus-class').value; const code = document.getElementById('bonus-code').value;
             const qty = parseInt(document.getElementById('bonus-qty').value) || 1; const date = dateInput.value; const note = document.getElementById('bonus-note').value.trim();
             const item = bonusDict.find(v => v.code === code); if (!item) return; const totalScore = item.score * qty;
+            setSubmitBusy('bonus-form', true);
             try {
-                await addDoc(collection(db, ...BASE, 'bonuses'), { weekId: targetWeekId, classId, date, code, name: item.name, group: item.group, qty, score: item.score, total: totalScore, note, by: currentUserName, byUid: currentUser.uid, status: 'pending', createdAt: nowIso(), createdAtServer: FV().serverTimestamp() });
-                window.showToast(`Đã ghi nhận cộng ${totalScore}đ vào Tuần ${targetWeekId}`);
+                const nPhotos = await saveRecordWithPhotos('bonus', 'bonuses', 'plus', { weekId: targetWeekId, classId, date, code, name: item.name, group: item.group, qty, score: item.score, total: totalScore, note, by: currentUserName, byUid: currentUser.uid, status: 'pending', createdAt: nowIso(), createdAtServer: FV().serverTimestamp() });
+                window.showToast(`Đã ghi nhận cộng ${totalScore}đ vào Tuần ${targetWeekId}` + (nPhotos ? ` kèm ${nPhotos} ảnh` : ''));
                 document.getElementById('bonus-qty').value = 1; document.getElementById('bonus-note').value = ""; window.updateBonusPreview();
-            } catch (err) { console.error(err); window.showToast(err.code === 'permission-denied' ? "Không có quyền ghi (tuần đã chốt hoặc tài khoản không đủ quyền)!" : "Lỗi mạng!", "error"); }
+            } catch (err) { console.error(err); window.showToast(err.code === 'permission-denied' ? "Không có quyền ghi (tuần đã chốt hoặc tài khoản không đủ quyền)!" : "Lỗi mạng! Dữ liệu và ảnh chưa được lưu, vui lòng thử lại.", "error"); }
+            finally { setSubmitBusy('bonus-form', false); }
         };
 
         // ==========================================
@@ -1866,6 +2061,7 @@
                             <p class="font-bold text-gray-800 ${st === 'cancelled' ? 'line-through' : ''}">${escapeHtml(it.name)}</p>
                             ${it.note ? `<p class="text-sm text-gray-600 mt-1"><i class="fas fa-caret-right text-gray-400"></i> ${escapeHtml(it.note)}</p>` : ''}
                             ${entryByHtml(it, 'Người nhập')}
+                            ${photoButton(it)}
                             ${resolveInfo}${disputeInfo}
                         </div>
                         <div class="text-right flex-shrink-0"><span class="text-${color}-600 font-black text-2xl ${st === 'cancelled' ? 'line-through' : ''}">${isMinus ? '-' : '+'}${it.total}</span><p class="text-xs font-bold text-gray-400">(${it.qty} ${isMinus ? 'lỗi' : 'lần'})</p></div>
@@ -2173,7 +2369,7 @@
                     // Cờ đỏ chỉ hủy được mục lớp chưa xác nhận; Admin hủy được mọi mục (khi tuần chưa chốt)
                     const canCancel = !locked && st !== 'cancelled' && (currentUserRole === 'admin' || (currentUserRole === 'codo' && st === 'pending'));
                     const cancelBtn = canCancel ? `<button onclick="window.cancelRecord('${item.type}', '${item.id}')" title="Hủy mục này" class="text-white ml-4 px-3 py-2.5 rounded-lg transition bg-red-500 hover:bg-red-600 shadow-md text-sm font-bold flex items-center gap-1.5"><i class="fas fa-ban"></i> Hủy</button>` : '';
-                    html += `<div class="bg-white p-4 rounded-xl border-l-4 border-${color}-500 shadow-sm flex justify-between items-center ml-2 border border-gray-100 hover:shadow-md transition ${st === 'cancelled' ? 'opacity-60' : ''}"><div><p class="font-black text-gray-800 text-base ${st === 'cancelled' ? 'line-through' : ''}">${escapeHtml(item.name)}</p><div class="flex flex-wrap gap-2 mt-1"><span class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Nhóm: ${escapeHtml(item.group)}</span>${STATUS_BADGE[st] || ''}</div>${item.note ? `<p class="text-sm text-gray-600 mt-2 font-medium"><i class="fas fa-caret-right text-gray-400"></i> ${escapeHtml(item.note)}</p>` : ''}${item.disputeReason ? `<p class="text-xs text-red-700 mt-1"><b>Khiếu nại:</b> ${escapeHtml(item.disputeReason)}</p>` : ''}${st === 'cancelled' ? `<p class="text-xs text-gray-500 mt-1"><b>Hủy bởi:</b> ${escapeHtml(item.cancelBy || '')}${item.cancelReason ? ' - ' + escapeHtml(item.cancelReason) : ''}</p>` : ''}${entryByHtml(item, 'Người nhập')}</div><div class="flex items-center"><div class="text-right"><span class="text-${color}-600 font-black text-2xl ${st === 'cancelled' ? 'line-through' : ''}">${sign}${item.total}</span><p class="text-xs font-bold text-gray-400 mt-1 bg-gray-50 px-2 py-0.5 rounded border border-gray-100">(${item.qty} ${isMinus ? 'lỗi' : 'lần'})</p></div>${cancelBtn}</div></div>`;
+                    html += `<div class="bg-white p-4 rounded-xl border-l-4 border-${color}-500 shadow-sm flex justify-between items-center ml-2 border border-gray-100 hover:shadow-md transition ${st === 'cancelled' ? 'opacity-60' : ''}"><div><p class="font-black text-gray-800 text-base ${st === 'cancelled' ? 'line-through' : ''}">${escapeHtml(item.name)}</p><div class="flex flex-wrap gap-2 mt-1"><span class="text-xs font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Nhóm: ${escapeHtml(item.group)}</span>${STATUS_BADGE[st] || ''}</div>${item.note ? `<p class="text-sm text-gray-600 mt-2 font-medium"><i class="fas fa-caret-right text-gray-400"></i> ${escapeHtml(item.note)}</p>` : ''}${item.disputeReason ? `<p class="text-xs text-red-700 mt-1"><b>Khiếu nại:</b> ${escapeHtml(item.disputeReason)}</p>` : ''}${st === 'cancelled' ? `<p class="text-xs text-gray-500 mt-1"><b>Hủy bởi:</b> ${escapeHtml(item.cancelBy || '')}${item.cancelReason ? ' - ' + escapeHtml(item.cancelReason) : ''}</p>` : ''}${entryByHtml(item, 'Người nhập')}${photoButton(item)}</div><div class="flex items-center"><div class="text-right"><span class="text-${color}-600 font-black text-2xl ${st === 'cancelled' ? 'line-through' : ''}">${sign}${item.total}</span><p class="text-xs font-bold text-gray-400 mt-1 bg-gray-50 px-2 py-0.5 rounded border border-gray-100">(${item.qty} ${isMinus ? 'lỗi' : 'lần'})</p></div>${cancelBtn}</div></div>`;
                 });
             }
             document.getElementById('modal-timeline').innerHTML = html; document.getElementById('class-modal').classList.remove('hidden');
@@ -2483,7 +2679,7 @@
             if (viewName === 'confirm') { window.populateConfirmWeekSelect(); window.renderConfirmView(); }
             if (viewName === 'violation' || viewName === 'bonus') window.setTodayAsDefault();
             if (viewName === 'learning') window.renderLearningScores();
-            if (viewName === 'admin') { window.renderScheduleAdmin(); window.renderShdcTable(); window.loadShdcForm(); window.renderDictTable(); }
+            if (viewName === 'admin') { window.renderScheduleAdmin(); window.renderShdcTable(); window.loadShdcForm(); window.renderDictTable(); window.renderEvidenceAdmin(); }
             if (viewName === 'profiles' && currentUserRole === 'admin') { window.updateClassSelectsUI(); window.renderUsersTable(); window.refreshLegacyStatus(); }
         };
 
