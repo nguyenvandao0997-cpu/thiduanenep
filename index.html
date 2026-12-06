@@ -481,13 +481,12 @@
                                 </div>
                             </div>
                             <div class="space-y-4 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-                                <div><label class="block text-sm font-bold text-gray-700 mb-2">1. Nhóm thành tích <span class="text-red-500">*</span></label><select id="mb-group" onchange="window.updateMonthBonusCodes()" required class="w-full p-3 border border-gray-300 rounded-lg font-bold text-gray-700 focus:ring-2 focus:ring-emerald-500 outline-none bg-gray-50"><option value="">-- Chọn nhóm thành tích --</option></select></div>
-                                <div><label class="block text-sm font-bold text-gray-700 mb-2">2. Nội dung chi tiết <span class="text-red-500">*</span></label><select id="mb-code" onchange="window.updateMonthBonusPreview()" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"><option value="">-- Vui lòng chọn nhóm trước --</option></select></div>
+                                <div><label class="block text-sm font-bold text-gray-700 mb-2">Nội dung được cộng <span class="text-red-500">*</span></label><input type="text" id="mb-content" required maxlength="200" class="w-full p-3 border border-gray-300 rounded-lg font-semibold text-gray-800 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="VD: Lớp tiêu biểu tháng 11; Giải Nhất hội diễn văn nghệ 20/11..."></div>
                             </div>
                             <div class="grid grid-cols-2 gap-4 bg-emerald-50 p-5 rounded-xl border border-emerald-200 items-center shadow-inner">
                                 <div>
-                                    <label class="block text-sm font-bold text-emerald-800 mb-2">Số lượng / Số lần</label>
-                                    <input type="number" id="mb-qty" min="1" value="1" oninput="window.updateMonthBonusPreview()" required class="w-full p-3 border border-emerald-300 rounded-lg text-center text-2xl font-black text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none shadow-sm">
+                                    <label class="block text-sm font-bold text-emerald-800 mb-2">Số điểm cộng <span class="text-red-500">*</span></label>
+                                    <input type="number" id="mb-points" min="0.5" max="1000" step="0.5" required oninput="window.updateMonthBonusPreview()" class="w-full p-3 border border-emerald-300 rounded-lg text-center text-2xl font-black text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none shadow-sm" placeholder="VD: 20">
                                 </div>
                                 <div class="flex flex-col justify-center items-center bg-white rounded-xl border-2 border-emerald-300 p-3 shadow-md h-full">
                                     <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">Cộng vào tháng</span>
@@ -2127,40 +2126,30 @@
             const keepM = mSel.value;
             mSel.innerHTML = MONTH_LIST.map(m => `<option value="${m}">${m}</option>`).join('');
             mSel.value = keepM || currentMonthLabel();
-            const gSel = document.getElementById('mb-group'); const keepG = gSel.value; const keepC = document.getElementById('mb-code').value;
-            const groups = [...new Set(bonusDict.map(i => i.group))];
-            gSel.innerHTML = '<option value="">-- Chọn nhóm thành tích --</option>' + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-            if (keepG && groups.includes(keepG)) gSel.value = keepG;
-            window.updateMonthBonusCodes(keepC);
-        };
-
-        window.updateMonthBonusCodes = function (keepCode) {
-            const g = document.getElementById('mb-group').value; const sel = document.getElementById('mb-code'); if (!sel) return;
-            sel.innerHTML = '<option value="">-- Chọn nội dung thành tích --</option>' + (g ? bonusDict.filter(v => v.group === g).map(i => `<option value="${escapeHtml(i.code)}">[${escapeHtml(i.code)}] ${escapeHtml(i.name)} (+${i.score}đ/${escapeHtml(i.unit || '')})</option>`).join('') : '');
-            if (keepCode && bonusDict.some(v => v.group === g && v.code === keepCode)) sel.value = keepCode;
             window.updateMonthBonusPreview();
         };
 
         window.updateMonthBonusPreview = function () {
-            const item = bonusDict.find(v => v.code === document.getElementById('mb-code')?.value);
-            const qty = parseInt(document.getElementById('mb-qty')?.value) || 1;
-            const el = document.getElementById('mb-total-preview'); if (el) el.textContent = item ? `+${item.score * qty}` : '+0';
+            const pts = parseFloat(document.getElementById('mb-points')?.value);
+            const el = document.getElementById('mb-total-preview'); if (el) el.textContent = pts > 0 ? `+${pts}` : '+0';
         };
 
         window.saveMonthBonus = async function (e) {
             e.preventDefault();
             if (currentUserRole !== 'admin') return window.showToast("Chỉ Admin được nhập điểm cộng tháng!", "error");
             const month = document.getElementById('mb-month').value; const classId = document.getElementById('mb-class').value;
-            const item = bonusDict.find(v => v.code === document.getElementById('mb-code').value);
-            const qty = parseInt(document.getElementById('mb-qty').value) || 1; const note = document.getElementById('mb-note').value.trim();
-            if (!month || !classId || !item) return window.showToast("Vui lòng chọn Tháng, Lớp và Nội dung!", "warning");
+            const content = document.getElementById('mb-content').value.trim();
+            const pts = Math.round((parseFloat(document.getElementById('mb-points').value) || 0) * 100) / 100;
+            const note = document.getElementById('mb-note').value.trim();
+            if (!month || !classId || !content) return window.showToast("Vui lòng chọn Tháng, Lớp và nhập Nội dung!", "warning");
+            if (!(pts > 0 && pts <= 1000)) return window.showToast("Số điểm cộng phải lớn hơn 0 (tối đa 1000)!", "warning");
             const id = 'mb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-            const rec = { month, classId, code: item.code, name: item.name, group: item.group, qty, score: item.score, total: item.score * qty, note, year: DB.appConfig.academicYear || '', by: currentUserName, byUid: currentUser.uid, createdAt: nowIso() };
+            const rec = { month, classId, name: content, total: pts, note, year: DB.appConfig.academicYear || '', by: currentUserName, byUid: currentUser.uid, createdAt: nowIso() };
             const btn = document.querySelector('#month-bonus-form button[type=submit]'); btn.disabled = true;
             try {
                 await mergeDoc(cfgRef(), { monthBonuses: { [id]: rec } });
                 window.showToast(`Đã cộng ${rec.total}đ cho Lớp ${classId} vào ${month}!`);
-                document.getElementById('mb-qty').value = 1; document.getElementById('mb-note').value = ''; window.updateMonthBonusPreview();
+                document.getElementById('mb-content').value = ''; document.getElementById('mb-points').value = ''; document.getElementById('mb-note').value = ''; window.updateMonthBonusPreview();
             } catch (err) { console.error(err); window.showToast(err.code === 'permission-denied' ? "Không có quyền ghi điểm cộng tháng!" : "Lỗi mạng, chưa lưu được!", "error"); }
             finally { btn.disabled = false; }
         };
@@ -2186,7 +2175,7 @@
                 <div><p class="font-black text-gray-800"><span class="text-emerald-700">LỚP ${escapeHtml(it.classId)}</span> · ${escapeHtml(it.name)}</p>
                 ${it.note ? `<p class="text-sm text-gray-600 mt-1"><i class="fas fa-caret-right text-gray-400"></i> ${escapeHtml(it.note)}</p>` : ''}
                 ${entryByHtml(it, 'Người nhập')}</div>
-                <div class="flex items-center gap-3 flex-shrink-0"><div class="text-right"><span class="text-emerald-600 font-black text-2xl">+${it.total}</span><p class="text-xs font-bold text-gray-400">(${it.qty} lần)</p></div>
+                <div class="flex items-center gap-3 flex-shrink-0"><div class="text-right"><span class="text-emerald-600 font-black text-2xl">+${it.total}</span></div>
                 <button onclick="window.deleteMonthBonus('${it.id}')" title="Xóa" class="text-white px-3 py-2.5 rounded-lg bg-red-500 hover:bg-red-600 shadow text-sm font-bold"><i class="fas fa-trash-alt"></i></button></div>
             </div>`).join('');
         };
@@ -2721,7 +2710,7 @@
                 [...currentHistoryExportData.results].sort(sortByRank).forEach(r => exportData.push([r.rank || "--", `Lớp ${r.classId}`, r.learningScore !== null ? r.learningScore : "Chưa có", r.totalDeduction, r.weekBonus ?? r.totalBonus, r.monthBonus || 0, r.conductScore, r.totalScore !== null ? r.totalScore : "--"]));
                 const month = document.getElementById('history-month-select').value;
                 const mbItems = monthBonusList().filter(x => x.month === month);
-                if (mbItems.length) { exportData.push([], ["CHI TIẾT ĐIỂM CỘNG THÁNG"], ["Lớp", "Nội dung", "Số lần", "Điểm cộng", "Ghi chú", "Người nhập"]); mbItems.forEach(x => exportData.push([`Lớp ${x.classId}`, x.name, x.qty, x.total, x.note || '', x.by || ''])); }
+                if (mbItems.length) { exportData.push([], ["CHI TIẾT ĐIỂM CỘNG THÁNG"], ["Lớp", "Nội dung", "Điểm cộng", "Ghi chú", "Người nhập"]); mbItems.forEach(x => exportData.push([`Lớp ${x.classId}`, x.name, x.total, x.note || '', x.by || ''])); }
                 const ws = XLSX.utils.aoa_to_sheet(exportData); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "XepHang"); XLSX.writeFile(wb, `BaoCao_${currentHistoryExportData.name.replace(/ /g, '')}.xlsx`);
             }
         };
