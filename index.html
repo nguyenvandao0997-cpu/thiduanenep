@@ -74,7 +74,7 @@
                 <div class="text-center"><button type="button" onclick="window.openForgotPassword()" class="text-sm font-bold text-sky-700 hover:text-sky-900 hover:underline"><i class="fas fa-unlock-alt mr-1"></i> Quên mật khẩu?</button></div>
             </form>
             <div class="mt-6 text-center text-xs text-gray-500 border-t pt-5 relative z-10">
-                <p>Nền tảng quản lý thi đua nền nếp tích hợp Cloud <span class="font-bold text-sky-600">· v3.2</span></p>
+                <p>Nền tảng quản lý thi đua nền nếp tích hợp Cloud <span class="font-bold text-sky-600">· v3.3</span></p>
                 <p class="font-bold text-sky-700 mt-1">Đ/c Nguyễn Văn Đạo - Phó Bí thư Đoàn trường</p>
                 <p>PTDTNT THCS và THPT Đắk Song</p>
             </div>
@@ -837,7 +837,7 @@
         // - Tài khoản cũ tự chuyển đổi khi đăng nhập lần đầu
         // - Phân quyền thật bằng Firestore Security Rules (file firestore.rules đi kèm)
         // =====================================================================
-        const APP_VERSION = '3.2';
+        const APP_VERSION = '3.3';
 
         const firebaseConfig = {
             apiKey: "AIzaSyBQ674rvyTsjbPBNMXscVE1LFY3uo1Neaw",
@@ -2848,11 +2848,17 @@
             const u = DB.users.find(x => x.uid === uid); if (!u) return;
             if (uid === currentUser.uid) return window.showToast("Không thể tự xóa tài khoản đang đăng nhập!", "error");
             if (u.role === 'admin' && DB.users.filter(x => x.role === 'admin').length <= 1) return window.showToast("Hệ thống phải còn ít nhất 1 Admin!", "error");
-            window.showDialog("Xóa tài khoản?", `Xóa tài khoản "${u.displayName}" (${u.username})? Người này sẽ không thể đăng nhập nữa.`, "confirm", async function () {
+            const dupMe = currentUser && usernameKey(u.username) === usernameKey(currentUser.username);
+            window.showDialog("Xóa tài khoản?", dupMe ? `Đây là dòng trùng tên đăng nhập "${u.username}" với tài khoản bạn đang dùng. Sau khi xóa, tên "${u.username}" sẽ đăng nhập vào tài khoản hiện tại của bạn (mật khẩu bạn vừa dùng).` : `Xóa tài khoản "${u.displayName}" (${u.username})? Người này sẽ không thể đăng nhập nữa.`, "confirm", async function () {
                 try {
                     const key = usernameKey(u.username);
                     const ix = await loginIndexRef(key).get();
-                    if (ix.exists && ix.data().uid === uid) await deleteDoc(loginIndexRef(key));
+                    if (ix.exists && ix.data().uid === uid) {
+                        // Tên đăng nhập này đang trỏ tới tài khoản sắp xóa. Nếu chính bạn dùng cùng tên đăng nhập -> chuyển tên sang tài khoản của bạn, tránh mất đăng nhập
+                        const sameName = currentUser && usernameKey(currentUser.username) === key && auth.currentUser && auth.currentUser.email;
+                        if (sameName) await setDoc(loginIndexRef(key), { email: auth.currentUser.email, uid: currentUser.uid });
+                        else await deleteDoc(loginIndexRef(key));
+                    }
                     await deleteDoc(profileRef(uid));
                     window.showToast("Đã xóa tài khoản!");
                 } catch (err) { window.showToast("Lỗi khi xóa!", "error"); }
